@@ -1,0 +1,122 @@
+/* ===== 猫托邦 · 环境动画 ===== */
+
+/* 动态渐变背景 */
+.ambient-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.ambient-bg .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; }
+.ambient-bg .blob-1 { width: 600px; height: 600px; background: #FFF3E0; top: -15%; left: -10%; animation: b1 28s ease-in-out infinite; }
+.ambient-bg .blob-2 { width: 500px; height: 500px; background: #FFE0B2; bottom: -10%; right: -5%; animation: b2 24s ease-in-out infinite; }
+.ambient-bg .blob-3 { width: 400px; height: 400px; background: rgba(242,166,90,0.12); top: 40%; left: 50%; animation: b3 32s ease-in-out infinite; }
+.ambient-bg .blob-4 { width: 350px; height: 350px; background: #FFF8E1; top: 60%; left: 20%; animation: b4 20s ease-in-out infinite; opacity: 0.4; }
+
+@keyframes b1 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(120px,60px) scale(1.15)} 66%{transform:translate(-40px,-30px) scale(.92)} }
+@keyframes b2 { 0%,100%{transform:translate(0,0) scale(1)} 25%{transform:translate(-80px,-50px) scale(1.1)} 50%{transform:translate(40px,80px) scale(.95)} 75%{transform:translate(60px,-20px) scale(1.08)} }
+@keyframes b3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-100px,40px) scale(1.2)} }
+@keyframes b4 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(80px,-60px) scale(1.12)} }
+
+/* 漂浮猫爪 */
+.paw-prints { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.paw { position: absolute; font-size: 100px; opacity: 0; animation: pawFloat 18s linear infinite; color: rgba(242,166,90,0.22); filter: blur(0.5px); }
+.paw:nth-child(1){top:85%;left:5%;animation-delay:0s;font-size:120px}
+.paw:nth-child(2){top:15%;left:70%;animation-delay:2s;font-size:100px;color:rgba(104,185,132,0.16)}
+.paw:nth-child(3){top:55%;left:35%;animation-delay:4s;font-size:90px}
+.paw:nth-child(4){top:35%;left:80%;animation-delay:6s;font-size:110px;color:rgba(224,114,114,0.12)}
+.paw:nth-child(5){top:90%;left:55%;animation-delay:8s;font-size:85px}
+.paw:nth-child(6){top:8%;left:20%;animation-delay:10s;font-size:95px}
+.paw:nth-child(7){top:45%;left:12%;animation-delay:12s;font-size:105px;color:rgba(104,185,132,0.14)}
+.paw:nth-child(8){top:25%;left:50%;animation-delay:14s;font-size:80px}
+.paw:nth-child(9){top:70%;left:90%;animation-delay:1s;font-size:115px;color:rgba(224,114,114,0.1)}
+.paw:nth-child(10){top:50%;left:65%;animation-delay:3s;font-size:92px}
+.paw:nth-child(11){top:95%;left:30%;animation-delay:5s;font-size:100px}
+.paw:nth-child(12){top:18%;left:40%;animation-delay:7s;font-size:88px;color:rgba(104,185,132,0.13)}
+.paw:nth-child(13){top:40%;left:95%;animation-delay:9s;font-size:96px}
+.paw:nth-child(14){top:78%;left:75%;animation-delay:11s;font-size:108px}
+.paw:nth-child(15){top:62%;left:22%;animation-delay:13s;font-size:86px;color:rgba(224,114,114,0.1)}
+.paw:nth-child(16){top:10%;left:60%;animation-delay:15s;font-size:102px}
+.paw:nth-child(17){top:30%;left:8%;animation-delay:.5s;font-size:94px}
+.paw:nth-child(18){top:75%;left:48%;animation-delay:2.5s;font-size:112px}
+.paw:nth-child(19){top:55%;left:82%;animation-delay:4.5s;font-size:90px;color:rgba(104,185,132,0.14)}
+.paw:nth-child(20){top:22%;left:30%;animation-delay:6.5s;font-size:98px}
+.paw:nth-child(21){top:88%;left:15%;animation-delay:8.5s;font-size:106px}
+.paw:nth-child(22){top:15%;left:88%;animation-delay:10.5s;font-size:84px}
+.paw:nth-child(23){top:68%;left:55%;animation-delay:12.5s;font-size:110px}
+.paw:nth-child(24){top:42%;left:42%;animation-delay:14.5s;font-size:100px;color:rgba(104,185,132,0.13)}
+
+@keyframes pawFloat { 0%{opacity:0;transform:translateY(0) rotate(0) scale(.8)} 10%{opacity:.5} 90%{opacity:.5} 100%{opacity:0;transform:translateY(-100vh) rotate(40deg) scale(1.2)} }
+
+/* 玻璃态 */
+.glass-card { background: var(--bg-card) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; border: 1px solid var(--border-light) !important; border-radius: var(--radius-md) !important; }
+
+/* 背景水印 */
+.watermark-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.watermark { font-size: 180px; font-weight: 900; color: rgba(0,0,0,0.06); white-space: nowrap; letter-spacing: 20px; user-select: none; transform: rotate(-15deg); animation: wmPulse 8s ease-in-out infinite; }
+.watermark-en { position: absolute; font-size: 140px; font-weight: 900; color: rgba(0,0,0,0.05); white-space: nowrap; letter-spacing: 30px; user-select: none; top: 55%; transform: rotate(-15deg); animation: wmPulse 8s ease-in-out 4s infinite; }
+@keyframes wmPulse { 0%,100%{opacity:.5} 50%{opacity:1} }
+
+/* 哈基米弹跳 */
+.hakimi-empty { text-align: center; padding: 40px; }
+.hakimi-empty .hakimi-img { font-size: 72px; animation: hkBounce 2s ease-in-out infinite; }
+@keyframes hkBounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+/* 猫追尾巴加载 */
+.cat-loading { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 20px; }
+.cat-loading .cat-spin { display: inline-block; font-size: 32px; animation: spin 1s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+
+/* 页面入场 */
+.page-enter { animation: fadeUp .35s ease-out; }
+@keyframes fadeUp { from{opacity:1;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+/* 右下角轮播标语 */
+.floating-quotes {
+  position: fixed; right: 20px; bottom: 70px;
+  width: 380px; height: 28px;
+  z-index: 0; pointer-events: none;
+  overflow: hidden;
+}
+.float-quote {
+  position: absolute;
+  font-size: 15px; font-weight: 700; letter-spacing: 2px;
+  white-space: nowrap; text-align: right; width: 100%;
+  opacity: 0;
+  animation: quoteFade 18s linear infinite;
+}
+.float-quote:nth-child(1){animation-delay:0s;  color:rgba(242,166,90,0.45)}
+.float-quote:nth-child(2){animation-delay:3s; color:rgba(104,185,132,0.38)}
+.float-quote:nth-child(3){animation-delay:6s; color:rgba(58,52,44,0.33)}
+.float-quote:nth-child(4){animation-delay:9s; color:rgba(242,166,90,0.42)}
+.float-quote:nth-child(5){animation-delay:12s;color:rgba(224,114,114,0.32)}
+.float-quote:nth-child(6){animation-delay:15s;color:rgba(104,185,132,0.35)}
+@keyframes quoteFade {
+  0%   { opacity: 0; }
+  5%   { opacity: 1; }
+  14%  { opacity: 1; }
+  16%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* 侧边栏全局样式（非 scoped，确保生效） */
+.side-nav { flex: 1; padding: 6px 12px; display: flex; flex-direction: column; gap: 0; overflow: visible; }
+.side-item {
+  display: flex !important; align-items: center; gap: 12px;
+  height: 50px; padding: 0 16px !important; border-radius: 8px;
+  color: #3A342C !important; text-decoration: none !important;
+  font-size: 14px; font-weight: 500;
+  transition: all .25s;
+}
+.side-item:hover { background: rgba(242,166,90,0.12); color: #E88A38 !important; }
+.side-item.active {
+  background: rgba(242,166,90,0.18);
+  color: #E88A38 !important;
+  font-weight: 700;
+  border-left: 4px solid #F2A65A;
+  padding-left: 12px !important;
+}
+.side-item i { font-size: 18px; width: 22px; text-align: center; color: #776E60; flex-shrink: 0; }
+.side-item.active i { color: #F2A65A; }
+.side-item span { flex-shrink: 0; }
+.side-ai { margin: 4px 0; background: rgba(242,166,90,0.06); border: 1px dashed rgba(230,200,160,0.35); }
+.side-ai:hover { border-color: #F2A65A; }
+
+.sidebar-cat-silhouette { text-align: center; padding: 8px 0; }
+.silhouette-body { width: auto; max-width: 80px; height: auto; object-fit: contain; cursor: default; transition: all .3s; opacity: .9; }
+.silhouette-body:hover { opacity: 1; transform: scale(1.08); }

@@ -1,0 +1,110 @@
+/* ===== 猫托邦 · 全局设计系统 ===== */
+
+:root {
+  /* 配色 */
+  --primary: #F2A65A;
+  --primary-deep: #E88A38;
+  --bg-page: #FFF9E8;
+  --bg-card: #FFFDF8;
+  --text-main: #3A342C;
+  --text-sub: #776E60;
+  --border-light: rgba(230, 200, 160, 0.35);
+  --hover-bg: rgba(242, 166, 90, 0.12);
+  --success: #68B984;
+  --danger: #E07272;
+
+  /* 圆角 */
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  /* 阴影 */
+  --shadow-card: 0 2px 14px rgba(220, 180, 130, 0.18);
+  --shadow-lg: 0 8px 30px rgba(220, 180, 130, 0.22);
+
+  /* 间距 */
+  --gap-section: 24px;
+  --pad-card: 20px;
+
+  /* 字体 */
+  --font: "Noto Sans SC", "Source Han Sans CN", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --size-title: 28px;
+  --size-heading: 18px;
+  --size-body: 14px;
+  --size-note: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  color: var(--text-main);
+  background: var(--bg-page);
+  font-family: var(--font);
+  font-size: var(--size-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: var(--primary); transition: color 0.25s; }
+a:hover { color: var(--primary-deep); }
+
+.ml-5 { margin-left: 5px; }
+.mr-5 { margin-right: 5px; }
+.pd-10 { padding: 10px 0; }
+.m-10 { margin: 10px 0; }
+
+/* ===== Element UI 全局覆盖 ===== */
+.el-button--primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-deep)) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600;
+  transition: all 0.25s;
+}
+.el-button--primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(242,166,90,0.35); }
+
+.el-button--success {
+  background: var(--success) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.el-button--danger {
+  background: var(--danger) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.el-card {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: var(--shadow-card) !important;
+  background: var(--bg-card) !important;
+}
+
+.el-table th { background: #FFFDF5 !important; color: var(--text-main) !important; font-weight: 600; }
+
+.el-pagination button, .el-pagination .el-pager li { border-radius: 6px !important; }
+
+.el-tag { border-radius: 20px !important; font-weight: 500; }
+
+.v-modal { background: transparent !important; pointer-events: none !important; }
+.el-dialog { border-radius: var(--radius-lg) !important; }
+
+.el-input__inner, .el-textarea__inner {
+  border-radius: var(--radius-sm) !important;
+  border-color: var(--border-light) !important;
+}
+.el-input__inner:focus, .el-textarea__inner:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--hover-bg) !important;
+}
+
+.el-menu { border-right: none !important; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(200,180,150,0.5); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(180,160,130,0.7); }
