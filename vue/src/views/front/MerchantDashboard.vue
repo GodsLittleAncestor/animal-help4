@@ -117,8 +117,16 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-form-item label="照片URL">
-          <el-input v-model="form.img" placeholder="猫咪照片链接"></el-input>
+        <el-form-item label="猫咪照片">
+          <el-upload
+            :action="request.defaults.baseURL + '/file/upload'"
+            :show-file-list="false"
+            :on-success="handleImgUpload"
+            :before-upload="beforeImgUpload"
+          >
+            <img v-if="form.img" :src="form.img" style="width: 120px; height: 120px; border-radius: 10px; object-fit: cover; display: block;">
+            <el-button v-else size="small" type="primary" icon="el-icon-plus">点击上传照片</el-button>
+          </el-upload>
         </el-form-item>
         <el-row :gutter="16">
           <el-col :span="12">
@@ -212,6 +220,16 @@ export default {
           row.isActive = res.data.isActive
         }
       }).catch(() => {})
+    },
+    handleImgUpload(res) {
+      if (res) {
+        this.form.img = 'http://localhost:9091/file/' + res
+      }
+    },
+    beforeImgUpload(file) {
+      const isImage = file.type.startsWith('image/')
+      if (!isImage) this.$message.error('只能上传图片文件')
+      return isImage
     },
     delCat(id) {
       this.request.delete('/animal/merchant/' + id).then(res => {
