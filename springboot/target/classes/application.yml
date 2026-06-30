@@ -6,7 +6,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/stray_animal?serverTimezone=GMT%2b8
     username: root
-    password: 888999
+    password: ${DB_PASSWORD:888999}
   servlet:
     multipart:
       max-file-size: 100MB

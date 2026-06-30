@@ -42,7 +42,7 @@
       <el-table :data="tableData" stripe v-loading="loading">
         <el-table-column label="照片" width="90">
           <template slot-scope="scope">
-            <img :src="scope.row.img" style="width: 56px; height: 56px; border-radius: 8px; object-fit: cover;" @error="e => e.target.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22><rect fill=%22%23F7F3EF%22 width=%2256%22 height=%2256%22/><text x=%2228%22 y=%2232%22 text-anchor=%22middle%22 font-size=%2220%22>🐱</text></svg>'">
+            <img :src="scope.row.img" style="width: 56px; height: 56px; border-radius: 8px; object-fit: contain;" @error="e => e.target.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22><rect fill=%22%23F7F3EF%22 width=%2256%22 height=%2256%22/><text x=%2228%22 y=%2232%22 text-anchor=%22middle%22 font-size=%2220%22>🐱</text></svg>'">
           </template>
         </el-table-column>
         <el-table-column prop="nickname" label="名字" width="120"></el-table-column>
@@ -124,7 +124,7 @@
             :on-success="handleImgUpload"
             :before-upload="beforeImgUpload"
           >
-            <img v-if="form.img" :src="form.img" style="width: 120px; height: 120px; border-radius: 10px; object-fit: cover; display: block;">
+            <img v-if="form.img" :src="form.img" style="max-width: 200px; max-height: 160px; border-radius: 10px; object-fit: contain; display: block;">
             <el-button v-else size="small" type="primary" icon="el-icon-plus">点击上传照片</el-button>
           </el-upload>
         </el-form-item>
@@ -223,7 +223,9 @@ export default {
     },
     handleImgUpload(res) {
       if (res) {
-        this.form.img = 'http://localhost:9091/file/' + res
+        const url = typeof res === 'string' ? res : (res.url || res.data || res)
+        this.form.img = url.startsWith('http') ? url : 'http://localhost:9091/file/' + url
+        this.$message({ message: '照片上传成功', type: 'success', duration: 1500 })
       }
     },
     beforeImgUpload(file) {

@@ -5,8 +5,8 @@ spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/stray_animal?serverTimezone=GMT%2b8
-    username: root
-    password: 888999
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASS:888999}
   servlet:
     multipart:
       max-file-size: 100MB
@@ -21,7 +21,7 @@ mybatis-plus:
 
 files:
   upload:
-    path: C:/Users/LHxHL/Desktop/animal-help/springboot/files/
+    path: ./files/
 
 # YOLO 猫种识别微服务（本地 Python 服务）
 yolo:

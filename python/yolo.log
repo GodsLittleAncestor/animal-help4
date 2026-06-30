@@ -15,3 +15,4 @@ Press CTRL+C to quit
 127.0.0.1 - - [27/Jun/2026 20:57:34] "GET /health HTTP/1.1" 200 -
 127.0.0.1 - - [27/Jun/2026 20:57:34] "POST /detect HTTP/1.1" 200 -
 127.0.0.1 - - [28/Jun/2026 09:36:06] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [28/Jun/2026 18:09:18] "POST /detect_base64 HTTP/1.1" 200 -
